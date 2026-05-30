@@ -1,0 +1,56 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "description": "High-Throughput Event Streaming Pipeline Dashboard",
+  "panels": [
+    {
+      "title": "Events Produced / sec",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "targets": [
+        {
+          "expr": "rate(kafka_events_produced_total{status='success'}[1m])",
+          "legendFormat": "Events/sec"
+        }
+      ]
+    },
+    {
+      "title": "HTTP Request Latency (p99)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.99, rate(kafka_produce_latency_seconds_bucket[1m]))",
+          "legendFormat": "p99 latency"
+        }
+      ]
+    },
+    {
+      "title": "Active Connections",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 8},
+      "targets": [
+        {
+          "expr": "active_connections",
+          "legendFormat": "Active"
+        }
+      ]
+    },
+    {
+      "title": "Error Rate",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 8},
+      "targets": [
+        {
+          "expr": "rate(kafka_events_produced_total{status='error'}[5m]) / rate(kafka_events_produced_total[5m]) * 100",
+          "legendFormat": "Error %"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 38,
+  "title": "Streaming Pipeline",
+  "uid": "streaming-pipeline-v1"
+}

@@ -1,0 +1,42 @@
+.app { min-height: 100vh; background: #0a0e1a; color: #e2e8f0; }
+.header { display:flex; align-items:center; justify-content:space-between; padding:16px 28px; background:#0f1629; border-bottom:1px solid #1e2a45; position:sticky; top:0; z-index:100; gap:12px; flex-wrap:wrap; }
+.header-left { display:flex; align-items:center; gap:12px; }
+.header-left h1 { margin:0; font-size:1.1rem; font-weight:700; color:#f1f5f9; }
+.header-sub { font-size:0.75rem; color:#64748b; }
+.header-right { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.live-badge { display:flex; align-items:center; gap:6px; background:#0f2a1a; border:1px solid #22c55e44; color:#22c55e; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:20px; letter-spacing:1px; }
+.live-dot { width:7px; height:7px; border-radius:50%; background:#22c55e; animation:pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.simulate-box { display:flex; gap:6px; align-items:center; }
+.sim-input { width:90px; padding:6px 10px; border-radius:8px; background:#1e293b; border:1px solid #334155; color:#e2e8f0; font-size:0.85rem; outline:none; }
+.sim-btn { display:flex; align-items:center; gap:6px; padding:6px 14px; border-radius:8px; background:#6366f1; border:none; color:#fff; font-size:0.85rem; font-weight:600; cursor:pointer; transition:background 0.2s; }
+.sim-btn:hover { background:#4f46e5; }
+.sim-btn:disabled { background:#334155; cursor:not-allowed; }
+.spin { animation:spin 1s linear infinite; }
+@keyframes spin { to{transform:rotate(360deg)} }
+.main { padding:24px 28px; max-width:1400px; margin:0 auto; display:flex; flex-direction:column; gap:20px; }
+.kpi-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+.stat-card { background:#0f1629; border:1px solid #1e2a45; border-radius:12px; padding:16px 20px; display:flex; align-items:center; gap:14px; transition:border-color 0.2s; }
+.stat-card:hover { border-color:#6366f166; }
+.stat-icon { width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.stat-label { font-size:0.72rem; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:2px; }
+.stat-value { font-size:1.5rem; font-weight:700; color:#f1f5f9; line-height:1.1; }
+.stat-sub { font-size:0.72rem; color:#475569; margin-top:2px; }
+.section { background:#0f1629; border:1px solid #1e2a45; border-radius:14px; padding:20px 22px; }
+.section-title { margin:0 0 16px; font-size:0.9rem; font-weight:600; color:#cbd5e1; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+@media(max-width:768px){.two-col{grid-template-columns:1fr}}
+.loading,.empty { display:flex; align-items:center; justify-content:center; height:160px; color:#475569; font-size:0.85rem; }
+.leaderboard { display:flex; flex-direction:column; gap:8px; }
+.lb-row { display:flex; align-items:center; gap:8px; }
+.lb-rank { font-size:0.72rem; font-weight:700; color:#64748b; width:28px; flex-shrink:0; }
+.rank-1{color:#f59e0b} .rank-2{color:#94a3b8} .rank-3{color:#b45309}
+.lb-user { font-size:0.78rem; color:#94a3b8; width:120px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex-shrink:0; }
+.lb-bar-wrap { flex:1; background:#1e293b; border-radius:4px; height:6px; overflow:hidden; }
+.lb-bar { height:100%; border-radius:4px; transition:width 0.5s ease; }
+.lb-score { font-size:0.78rem; font-weight:600; color:#e2e8f0; width:40px; text-align:right; flex-shrink:0; }
+.services { display:flex; flex-wrap:wrap; gap:10px; }
+.svc-card { display:flex; align-items:center; gap:8px; background:#1e293b; border:1px solid #334155; border-radius:10px; padding:10px 14px; text-decoration:none; color:#cbd5e1; font-size:0.82rem; font-weight:500; transition:border-color 0.2s,background 0.2s; }
+.svc-card:hover { border-color:#6366f1; background:#1e2a45; }
+.svc-icon{font-size:1rem} .svc-port{color:#475569;font-size:0.75rem}
+.svc-dot { width:7px; height:7px; border-radius:50%; background:#22c55e; margin-left:4px; }
